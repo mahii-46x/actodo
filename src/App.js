@@ -15,21 +15,25 @@ function App() {
     // Signup function
     function handleSignup(newUser) {
 
-        const userExists = users.find(
-            user => user.username === newUser.username
-        );
+    const savedUsers = JSON.parse(localStorage.getItem("users")) || [];
 
-        if (userExists) {
-            return false;
-        }
+    const userExists = savedUsers.find(
+        user => user.username === newUser.username
+    );
 
-        const updatedUsers = [...users, newUser];
-
-        setUsers(updatedUsers);
-        localStorage.setItem("users", JSON.stringify(updatedUsers));
-
-        return true;
+    if (userExists) {
+        return false;
     }
+
+    const updatedUsers = [...savedUsers, newUser];
+
+    setUsers(updatedUsers);
+    localStorage.setItem("users", JSON.stringify(updatedUsers));
+
+    return true;
+}
+        
+    
 
     return (
         <BrowserRouter>

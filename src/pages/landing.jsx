@@ -18,7 +18,7 @@ function Landing()
 
        <div className="flex gap-2 flex-wrap justify-between my-5">
        <Card bgcolor={"#90caf9"} title={"26*"} subtitle={"Ariyalur"}/>
-       <Card  bgcolor={"#a5d6a7"} title={"15 November"} subtitle={"03:51 PM"} />
+       <Card  bgcolor={"#a5d6a7"} title={"3 December"} subtitle={"12:51 PM"} />
        <Card  bgcolor={"#ffcc80"} title={"Build With"} subtitle={"React"}/>
     </div>
     <Todocontainer />

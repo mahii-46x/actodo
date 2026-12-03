@@ -1,45 +1,33 @@
-import { useState } from 'react';
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 function Login() {
+
     const navigate = useNavigate();
 
-    const [eusername, setEusername] = useState("");
-    const [epassword, setEpassword] = useState("");
-    const [ruser, setRuser] = useState(true);
-
-    const [users] = useState([
-        {
-            username: "mahii",
-            password: "123"
-        }
-    ]);
-
-    function handleUInput(evt) {
-        setEusername(evt.target.value);
-    }
-
-    function handlePInput(evt) {
-        setEpassword(evt.target.value);
-    }
+    const [eusername, seteusername] = useState("");
+    const [epassword, seteepassword] = useState("");
+    const [error, setError] = useState("");
 
     function checkUser() {
-        const foundUser = users.find(function(item) {
-            return item.username === eusername &&
-                   item.password === epassword;
+
+        const savedUsers = JSON.parse(localStorage.getItem("users")) || [];
+
+        const foundUser = savedUsers.find(function(item) {
+            return (
+                item.username === eusername.trim() &&
+                item.password === epassword
+            );
         });
 
         if (foundUser) {
-            console.log("Login Successful");
-
+            setError("");
             navigate("/landing", {
-                state: {
-                    user: foundUser
-                }
+                state: { user: foundUser }
             });
-        } else {
-            console.log("Login Failed");
-            setRuser(false);
+        } 
+        else {
+            setError("Please sign up before login");
         }
     }
 
@@ -47,41 +35,43 @@ function Login() {
         <div className="bg-black p-10">
             <div className="bg-[#EFEFEF] p-10 border rounded-md">
 
-                <h1 className="font-bold text-2xl">
-                    Hello Hi 👋
-                </h1>
+                <h1 className="font-bold text-2xl">Hello Hi!</h1>
+                <p>Login here :)</p>
 
-                {ruser
-                    ? <p>I help you manage your activities after you login :)</p>
-                    : <p className="text-red-600">Please Signup before login</p>
-                }
+                {error && (
+                    <p className="text-red-600">{error}</p>
+                )}
 
                 <input
                     type="text"
                     placeholder="Username"
-                    onChange={handleUInput}
-                    className="m-1 border-black border rounded-md"
+                    value={eusername}
+                    className="border border-black rounded-md p-1 m-1"
+                    onChange={(evt) => seteusername(evt.target.value)}
                 />
+
                 <br />
 
                 <input
                     type="password"
                     placeholder="Password"
-                    onChange={handlePInput}
-                    className="m-1 border-black border rounded-md"
+                    value={epassword}
+                     className="border border-black rounded-md p-1 m-1"
+                    onChange={(evt) => seteepassword(evt.target.value)}
                 />
+
                 <br />
 
                 <button
-                    className="bg-violet-600 p-1.5 border rounded-md m-1 w-24"
                     onClick={checkUser}
+                    className="bg-violet-600 text-white p-2 m-2 rounded"
                 >
                     Login
                 </button>
 
                 <p>
                     Don't have an account?
-                    <Link to="/Signup" className="underline"> Signup</Link>
+                    <Link to="/Signup"> Signup</Link>
                 </p>
 
             </div>

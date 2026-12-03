@@ -23,9 +23,9 @@ function Signup(props) {
         }
 
         const success = props.onSignup({
-            username: username.trim(),
-            password: password
-        });
+    username: username.trim(),
+    password: password
+});
 
         if (success) {
             alert("Signup Successful!");
